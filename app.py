@@ -123,6 +123,78 @@ def inject_styles() -> None:
             border-left: 5px solid #B0BEC5;
             opacity: 0.78;
         }
+        /* Drawer-style sidebar */
+        section[data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #F3F9F4 0%, #FFFFFF 45%, #F7FAF5 100%);
+            border-right: 1px solid #D7E7D9;
+            box-shadow: 4px 0 18px rgba(27, 94, 32, 0.06);
+        }
+        section[data-testid="stSidebar"] > div:first-child {
+            padding-top: 1.1rem;
+            padding-left: 0.9rem;
+            padding-right: 0.9rem;
+        }
+        .drawer-header {
+            background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%);
+            color: #FFFFFF;
+            padding: 1rem 1.05rem;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 14px rgba(27, 94, 32, 0.18);
+        }
+        .drawer-brand {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.25;
+        }
+        .drawer-tagline {
+            font-size: 0.82rem;
+            opacity: 0.9;
+            margin: 0.25rem 0 0 0;
+        }
+        .drawer-section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #5C7A62;
+            margin: 0.4rem 0 0.5rem 0.35rem;
+        }
+        section[data-testid="stSidebar"] div.stButton > button {
+            justify-content: flex-start;
+            text-align: left;
+            border-radius: 12px;
+            padding: 0.62rem 0.9rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.15s ease;
+            border: 1px solid transparent;
+        }
+        section[data-testid="stSidebar"] div.stButton > button[kind="secondary"] {
+            background: transparent;
+            color: #1B2E1E;
+        }
+        section[data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover {
+            background: #E8F5E9;
+            border-color: #C8E6C9;
+            color: #1B5E20;
+            transform: translateX(2px);
+        }
+        section[data-testid="stSidebar"] div.stButton > button[kind="primary"] {
+            background: #1B5E20;
+            color: #FFFFFF;
+            box-shadow: 0 3px 10px rgba(27, 94, 32, 0.22);
+        }
+        .drawer-footer-card {
+            background: #EDF7EE;
+            border: 1px solid #CFE6D2;
+            border-radius: 14px;
+            padding: 0.85rem 0.95rem;
+            margin-top: 0.8rem;
+            font-size: 0.82rem;
+            color: #1B5E20;
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -463,20 +535,41 @@ def main() -> None:
     requests = load_requests()
 
     with st.sidebar:
-        st.markdown("## 🌿 Sakodara Waste Connect")
-        st.caption("Clean Village. Green Future.")
-        selected = st.radio(
-            "Navigation",
-            PAGES,
-            index=PAGES.index(st.session_state.page),
-            label_visibility="collapsed",
+        st.markdown(
+            """
+            <div class="drawer-header">
+                <div class="drawer-brand">🌿 Sakodara Waste Connect</div>
+                <div class="drawer-tagline">Clean Village. Green Future.</div>
+            </div>
+            <div class="drawer-section-label">Navigation Menu</div>
+            """,
+            unsafe_allow_html=True,
         )
-        if selected != st.session_state.page:
-            st.session_state.page = selected
-            st.rerun()
 
-        st.markdown("---")
-        st.caption("Powered by Sakodara Gram Panchayat & Community Volunteers")
+        for p in PAGES:
+            is_active = st.session_state.page == p
+            st.button(
+                p,
+                key=f"nav_{p}",
+                type="primary" if is_active else "secondary",
+                width="stretch",
+                on_click=go_to,
+                args=(p,),
+            )
+
+        collected_cnt = sum(1 for r in requests if r["status"] == "Collected")
+        pending_cnt = len(requests) - collected_cnt
+        st.markdown(
+            f"""
+            <div class="drawer-footer-card">
+                <strong>📊 Live Village Pulse</strong><br>
+                ✅ Collected: <b>{collected_cnt}</b> &nbsp;|&nbsp; ⏳ Pending: <b>{pending_cnt}</b>
+                <hr style="margin:0.55rem 0;border:none;border-top:1px solid #CFE6D2;">
+                <span style="opacity:0.85;">Sakodara Gram Panchayat &amp; Volunteers</span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     page = st.session_state.page
     if page == "🏠 Home":
