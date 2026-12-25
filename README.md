@@ -1,4 +1,4 @@
-# ♻️ Sakodara Waste Connect (Village Waste Connect)
+# ♻️ Village Waste Connect
 
 **Clean Village. Green Future.**  
 A community-focused Streamlit web application for village waste collection requests, segregation awareness, live pickup tracking, hotspot reporting, and Panchayat / NGO operations monitoring.

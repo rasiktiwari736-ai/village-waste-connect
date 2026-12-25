@@ -1,4 +1,4 @@
-"""Sakodara Waste Connect — Village Waste Management & Panchayat Dashboard."""
+"""Village Waste Connect — Village Waste Management & Panchayat Dashboard."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from data_store import (
 )
 
 st.set_page_config(
-    page_title="Sakodara Waste Connect | Village Waste Connect",
+    page_title="Village Waste Connect",
     page_icon="♻️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -205,7 +205,7 @@ def render_home(requests: list[dict]) -> None:
     st.markdown(
         """
         <div class="hero-box">
-            <div class="hero-title">♻️ Sakodara Waste Connect</div>
+            <div class="hero-title">♻️ Village Waste Connect</div>
             <p class="hero-sub">Clean Village. Green Future. — Community-powered waste collection, segregation & Panchayat tracking.</p>
         </div>
         """,
@@ -538,7 +538,7 @@ def main() -> None:
         st.markdown(
             """
             <div class="drawer-header">
-                <div class="drawer-brand">🌿 Sakodara Waste Connect</div>
+                <div class="drawer-brand">🌿 Village Waste Connect</div>
                 <div class="drawer-tagline">Clean Village. Green Future.</div>
             </div>
             <div class="drawer-section-label">Navigation Menu</div>
