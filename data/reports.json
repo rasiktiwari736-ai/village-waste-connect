@@ -1,0 +1,18 @@
+[
+  {
+    "id": "RPT-001",
+    "location": "Sakodara - Main Road",
+    "issue": "Plastic wrappers near bus stop",
+    "severity": "High",
+    "reported_at": "25 Dec, 09:15 AM",
+    "status": "Scheduled for Cleanup"
+  },
+  {
+    "id": "RPT-002",
+    "location": "Sakodara - Pond Area",
+    "issue": "Organic & plastic waste dumped near pond edge",
+    "severity": "High",
+    "reported_at": "25 Dec, 11:30 AM",
+    "status": "Open"
+  }
+]
